@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>torrent-app — pierwsza konfiguracja</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body class="auth-page">
+  <form id="setup-form" class="auth-card" method="post">
+    <h1>Pierwsza konfiguracja</h1>
+    <p class="hint">Ustaw login i hasło do tej instancji. Zrobisz to tylko raz.</p>
+    <label>Login<input name="username" autocomplete="username" required /></label>
+    <label>Hasło<input name="password" type="password" autocomplete="new-password" required /></label>
+    <label>Powtórz hasło<input name="password2" type="password" autocomplete="new-password" required /></label>
+    <button type="submit">Utwórz konto</button>
+    <p class="error" id="error"></p>
+  </form>
+  <script src="assets/setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+# Local test stack (Mac / any Docker host): the same Jellyfin fork + torrent-app as on the home PC,
+# with published ports instead of host networking. Started by start.sh, state in ./.data.
+# Android emulator reaches it at http://10.0.2.2:8096/jellyfin, a Fire TV on the LAN at
+# http://<this machine's IP>:8096/jellyfin.
+# JELLYFIN_SRC / JELLYFIN_WEB_SRC: checkouts of the forks (branch torrent-search), default next to this repo.
+services:
+  jellyfin:
+    build:
+      context: ../jellyfin
+      additional_contexts:
+        jellyfin: ${JELLYFIN_SRC:-../../../jellyfin}
+        jellyfin-web: ${JELLYFIN_WEB_SRC:-../../../jellyfin-web}
+    image: jellyfin-torrent:local
+    container_name: jellyfin-dev
+    ports:
+      - 8096:8096
+    environment:
+      TORRENT_AGENT_URL: http://torrent-app:8098
+      TORRENT_AGENT_TOKEN: ${AGENT_TOKEN}
+    volumes:
+      - ./.data/config:/config
+      - ./.data/cache:/cache
+      - ./.data/movies:/data/movies
+      - ./.data/series:/data/tvshows
+
+  torrent-app:
+    build: ../..
+    image: torrent-app:local
+    container_name: torrent-app-dev
+    ports:
+      - 8098:8098
+    environment:
+      PORT: 8098
+      DOWNLOAD_DIR: /downloads
+      SERIES_DOWNLOAD_DIR: /downloads-series
+      SESSION_SECRET: ${SESSION_SECRET}
+      AGENT_TOKEN: ${AGENT_TOKEN}
+      JELLYFIN_URL: http://jellyfin:8096/jellyfin
+      JELLYFIN_MEDIA_PATH: /data/movies
+      JELLYFIN_API_KEY: ${JELLYFIN_API_KEY:-}
+    volumes:
+      - ./.data/app:/app/data
+      - ./.data/movies:/downloads
+      - ./.data/series:/downloads-series

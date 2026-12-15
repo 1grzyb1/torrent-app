@@ -1,0 +1,41 @@
+services:
+  torrent-app:
+    build: .
+    container_name: torrent-app
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      PORT: 8098
+      DOWNLOAD_DIR: /downloads
+      SESSION_SECRET: ${SESSION_SECRET}
+      # Search providers, in order. Direct API: ThePirateBay, TorrentsCsv, Yts.
+      # The rest are torrent-search-api scrapers (1337x, Eztv, TorrentProject, LimeTorrents, ...).
+      PROVIDERS: ThePirateBay,TorrentsCsv,Yts,1337x,Eztv,TorrentProject,LimeTorrents
+      # Provider addresses. When a site moves to a new domain, change it here and run
+      # `docker compose up -d` (no rebuild needed). PROVIDER_URL_<NAME> works for any provider.
+      PROVIDER_URL_THEPIRATEBAY: https://apibay.org
+      PROVIDER_URL_TORRENTSCSV: https://torrents-csv.com
+      PROVIDER_URL_YTS: https://movies-api.accel.li/api/v2
+      # PROVIDER_URL_1337X: https://www.1337x.to
+      # PROVIDER_URL_EZTV: https://eztv.re
+      PROVIDER_TIMEOUT_MS: 15000
+      STATUS_PROBE_QUERY: matrix
+      # Subtitles: languages ticked by default and source addresses.
+      SUBTITLE_LANGUAGES: pl,en
+      SUBS_URL_YTSSUBS: https://yts-subs.com
+      SUBS_URL_NAPIPROJEKT: https://napiprojekt.pl/api/api-napiprojekt3.php
+      # Optional sources that need a free account. Keys go to .env next to this file
+      # (not here), e.g. OPENSUBTITLES_API_KEY=... — empty means the source stays off.
+      OPENSUBTITLES_API_KEY: ${OPENSUBTITLES_API_KEY:-}
+      OPENSUBTITLES_USERNAME: ${OPENSUBTITLES_USERNAME:-}
+      OPENSUBTITLES_PASSWORD: ${OPENSUBTITLES_PASSWORD:-}
+      SUBDL_API_KEY: ${SUBDL_API_KEY:-}
+      # Jellyfin (container movies-jellyfin-1): after saving subtitles / finishing a download
+      # the app tells Jellyfin to refresh right away. JELLYFIN_MEDIA_PATH is where Jellyfin
+      # sees /srv/media/movies. The key (Dashboard -> API Keys) goes to .env; empty = off.
+      JELLYFIN_URL: http://127.0.0.1:8096
+      JELLYFIN_MEDIA_PATH: /data/movies
+      JELLYFIN_API_KEY: ${JELLYFIN_API_KEY:-}
+    volumes:
+      - ./data:/app/data
+      - /srv/media/movies:/downloads

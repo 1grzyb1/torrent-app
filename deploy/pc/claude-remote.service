@@ -1,0 +1,22 @@
+# Claude Code Remote Control on the home PC: lets the Claude mobile app / claude.ai/code start
+# sessions in ~/Projekty/torrent-app (skill "pobieranie" = download films and series).
+# User service (no root), runs while the PC is on thanks to lingering (loginctl enable-linger).
+# Install:
+#   mkdir -p ~/.config/systemd/user && cp deploy/pc/claude-remote.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now claude-remote
+# Before the first start run `claude` once in ~/Projekty/torrent-app and accept the trust dialog.
+# Logs: journalctl --user -u claude-remote -f
+[Unit]
+Description=Claude Code Remote Control (torrent-app)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/Projekty/torrent-app
+# tool calls are approved from the phone (default permission mode)
+ExecStart=/usr/bin/claude remote-control --name "PC pobieranie" --permission-mode default
+Restart=on-failure
+RestartSec=30
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,19 @@
+{
+  "name": "torrent-app",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcrypt": "^5.1.1",
+    "cookie-session": "^2.1.1",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "express-session": "^1.18.0",
+    "helmet": "^7.1.0",
+    "torrent-search-api": "^2.1.4",
+    "webtorrent": "^2.6.6"
+  }
+}

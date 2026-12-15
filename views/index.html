@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>torrent-app</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>torrent-app</h1>
+    <button id="logout-btn" class="ghost">Wyloguj</button>
+  </header>
+
+  <div class="layout">
+  <main>
+    <form id="search-form" class="search-bar">
+      <input id="query" type="text" placeholder="Szukaj torrentów…" required />
+      <button type="submit">Szukaj</button>
+    </form>
+
+    <section>
+      <h2>Wyniki</h2>
+      <table id="results-table" class="results">
+        <thead>
+          <tr><th>Tytuł</th><th>Provider</th><th>Rozmiar</th><th>Seeds</th><th>Peers</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <p id="search-status" class="hint"></p>
+    </section>
+
+    <section>
+      <h2>Pobieranie</h2>
+      <div id="downloads"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>Filmy na dysku</h2>
+        <input id="movies-filter" type="search" placeholder="Filtruj…" />
+      </div>
+      <div id="movies"></div>
+      <p id="movies-status" class="hint"></p>
+    </section>
+  </main>
+
+  <aside class="status-panel">
+    <div class="status-head">
+      <h2>Źródła</h2>
+      <button id="status-refresh" class="ghost" title="Sprawdź teraz">Odśwież</button>
+    </div>
+    <ul id="provider-status"></ul>
+    <p id="status-checked" class="hint"></p>
+    <h3 class="status-subhead">Napisy</h3>
+    <ul id="subtitle-status" class="provider-list"></ul>
+    <h3 class="status-subhead">Jellyfin</h3>
+    <ul id="jellyfin-status" class="provider-list"></ul>
+  </aside>
+  </div>
+
+  <dialog id="subs-dialog" class="dialog">
+    <div class="dialog-head">
+      <h2 id="subs-title"></h2>
+      <button id="subs-close" class="ghost" type="button">Zamknij</button>
+    </div>
+    <p id="subs-file" class="hint"></p>
+    <div id="subs-existing" class="badges"></div>
+
+    <form id="subs-form" class="subs-form">
+      <label>Tytuł<input name="title" required /></label>
+      <label class="narrow">Rok<input name="year" inputmode="numeric" maxlength="4" /></label>
+      <fieldset id="subs-langs" class="langs"><legend>Języki</legend></fieldset>
+      <label class="narrow">FPS
+        <select name="fps">
+          <option>23.976</option><option>24</option><option>25</option><option>29.97</option><option>30</option>
+        </select>
+      </label>
+      <button type="submit">Szukaj napisów</button>
+    </form>
+    <p class="hint">FPS jest potrzebne tylko dla napisów klatkowych (MicroDVD), resztę zapisuję bez zmian jako SRT.</p>
+
+    <p id="subs-status" class="hint"></p>
+    <table id="subs-results" class="results">
+      <thead>
+        <tr><th>Źródło</th><th>Język</th><th>Wersja</th><th>Autor</th><th>Ocena</th><th></th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </dialog>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,24 @@
+# Claude agent for the torrent search in Jellyfin: runs `claude -p` with the "pobieranie" skill for every
+# job typed into the search (find -> user confirms in the UI -> download -> English + Polish subtitles).
+# User service (no root, the same account that is logged in to Claude Code); lingering keeps it running.
+# Install:
+#   mkdir -p ~/.config/systemd/user && cp deploy/pc/torrent-agent.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now torrent-agent
+# Before the first start run `claude` once in ~/Projekty/torrent-app and accept the trust dialog.
+# Logs: journalctl --user -u torrent-agent -f
+[Unit]
+Description=Claude agent for torrent-app jobs
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+WorkingDirectory=%h/Projekty/torrent-app
+ExecStart=/usr/bin/python3 %h/Projekty/torrent-app/deploy/pc/agent-runner.py
+Environment=PATH=%h/.local/bin:/usr/local/bin:/usr/bin
+# Model for the agent (empty = the account default); torrent-app can also set AGENT_MODEL
+Environment=AGENT_MODEL=sonnet
+Restart=always
+RestartSec=15
+
+[Install]
+WantedBy=default.target
